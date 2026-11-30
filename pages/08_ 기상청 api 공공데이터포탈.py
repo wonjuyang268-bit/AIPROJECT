@@ -456,7 +456,12 @@ def make_forecast_table(df, now):
             reh = item.get("REH", "-")
             wsd = item.get("WSD", "-")
 
-            status = weather_status(pty, sky)
+            status = 
+weather_status(
+    current.get("PTY", "0"),
+    current_sky
+)
+  
             time_text = item["fcstDateTime"].strftime("%H:%M")
 
             row[period] = (
@@ -654,3 +659,13 @@ st.caption(
     "※ 시·도별 대표 격자 지점의 날씨이며, "
     "지역 전체의 모든 지점과 동일하지 않을 수 있습니다."
 )
+
+forecast_now = forecast.copy()
+now_naive = now.replace(tzinfo=None)
+
+nearest_idx = (
+    forecast_now["fcstDateTime"] - now_naive
+).abs().idxmin()
+
+current_sky = forecast_now.loc[nearest_idx].get("SKY", "1")
+  
