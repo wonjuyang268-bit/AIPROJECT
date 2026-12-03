@@ -4,4 +4,4 @@ folium
 streamlit-folium
 plotly
 scikit-learn
-google-genai>=1.0.0
+google-genai
